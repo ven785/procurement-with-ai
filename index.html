@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Procurement with AI — Practical procurement, explained simply</title>
+<meta name="description" content="Practical procurement explained simply: Kraljic matrix, spend analysis, TCO, should-cost and EOQ, each with a ready Excel sheet. Free First 90 Days checklist.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Crect x='3' y='13' width='4' height='8' rx='1.2'/%3E%3Crect x='10' y='8' width='4' height='13' rx='1.2'/%3E%3Crect x='17' y='3' width='4' height='18' rx='1.2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+html, body { background: #000000 !important; color: #ffffff; }
+:root{
+  --bg:#000; --text:#fff; --muted:#9a9a9a; --stat:#d8d8d8;
+  --border:rgba(255,255,255,.16); --border-soft:rgba(255,255,255,.12);
+  --logo:15.5px; --nav:14px; --nav-h:40px; --btn:13.5px; --btn-h:40px; --hero-btn-h:42px;
+  --h1:clamp(40px,4.6vw,76px); --lede:clamp(15px,1.15vw,19px); --badge:12.5px; --stat-size:13.5px;
+  --header-y:22px; --header-x:40px; --stats-x:72px; --stats-y:36px; --hero-gap:85px;
+  --copy-max:900px; --lede-max:520px; --sec-x:clamp(20px,6vw,96px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Inter",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;overflow-x:hidden;position:relative}
+a{color:inherit;text-decoration:none} button{font-family:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid #cfd9f2;outline-offset:3px}
+
+/* ---------- media + grain ---------- */
+.grain{position:fixed;inset:0;z-index:100;pointer-events:none;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero-wrap{position:relative;min-height:100vh;min-height:100dvh;overflow:hidden}
+.hero-photo{position:absolute;inset:0;z-index:0}
+.hero-photo video{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.05) 30%,rgba(0,0,0,.25) 60%,#000 100%)}
+.page{position:relative;z-index:1;display:grid;grid-template-rows:auto 1fr auto;min-height:100vh;min-height:100dvh}
+
+/* ---------- header ---------- */
+.header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:var(--header-y) var(--header-x) 10px;position:relative;z-index:50}
+.logo{display:inline-flex;align-items:center;gap:9px;justify-self:start;font-size:var(--logo);font-weight:600;letter-spacing:-.03em}
+.logo svg{width:22px;height:22px}
+.logo-suffix{font-weight:400;color:var(--muted)}
+#site-nav{display:flex;align-items:center;gap:8px;justify-self:center}
+#site-nav a{position:relative;overflow:hidden;display:inline-flex;align-items:center;height:var(--nav-h);padding:0 18px;border-radius:7px;border:1px solid rgba(198,198,198,.55);background:linear-gradient(105deg,#050505 0%,#2a2a2a 48%,#4a4a4a 100%);color:#f3f3f3;font-size:var(--nav);letter-spacing:-.01em;white-space:nowrap;transition:background .35s ease,border-color .35s ease,box-shadow .35s ease}
+#site-nav a::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.16) 50%,transparent 70%);transform:translateX(-120%);transition:transform .6s ease}
+#site-nav a:hover{border-color:rgba(235,235,235,.9);background:linear-gradient(105deg,#111 0%,#3a3a3a 45%,#6a6a6a 100%);box-shadow:0 0 18px rgba(200,210,230,.18)}
+#site-nav a:hover::before{transform:translateX(120%)}
+.header-cta{justify-self:end}
+.burger{display:none;width:44px;height:44px;border-radius:6px;border:1px solid var(--border);background:rgba(8,8,8,.55);place-items:center;cursor:pointer;z-index:60;justify-self:end}
+.burger span{display:block;width:16px;height:1.5px;background:#fff;border-radius:1px;transition:transform .25s,opacity .2s}
+.burger .bars{display:grid;gap:5px}
+.menu-backdrop{display:none}
+
+/* ---------- buttons ---------- */
+.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:var(--btn-h);padding:0 16px;border-radius:6px;font-size:var(--btn);font-weight:500;letter-spacing:-.02em;line-height:1;white-space:nowrap;cursor:pointer;transition:background .35s,border-color .35s,box-shadow .35s,color .35s}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.45) 48%,transparent 76%);transform:translateX(-130%);transition:transform .65s ease}
+.btn:hover::after{transform:translateX(130%)}
+.btn-solid{background:linear-gradient(180deg,#fff 0%,#e7e7e7 48%,#cfcfcf 100%);color:#111;border:1px solid #fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.95)}
+.btn-solid:hover{background:linear-gradient(180deg,#fff 0%,#f3f6ff 42%,#d5def2 100%);border-color:#f2f6ff;box-shadow:inset 0 1px 0 #fff,0 0 22px rgba(186,208,255,.35),0 8px 18px rgba(255,255,255,.12)}
+.btn-ghost{background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(0,0,0,.5) 46%,rgba(150,170,200,.1));color:#fff;border:1px solid rgba(198,198,198,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.btn-ghost:hover{border-color:rgba(220,230,255,.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 0 24px rgba(170,200,255,.28)}
+
+/* ---------- hero ---------- */
+.hero{display:flex;align-items:flex-end;justify-content:center;padding:8px 24px var(--hero-gap);min-height:0}
+.hero-copy{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;max-width:var(--copy-max);width:100%}
+.badge{display:inline-flex;align-items:center;gap:8px;margin-bottom:22px;padding:9px 15px;border-radius:5px;background:linear-gradient(90deg,#7d7d7d 0%,#2a2a2a 52%,#0a0a0a 100%);color:#f2f2f2;font-size:var(--badge);letter-spacing:-.01em}
+.badge-star{width:18px;height:20px;filter:drop-shadow(0 0 3px rgba(255,255,255,.45))}
+.hero-copy::before{content:"";position:absolute;inset:-12% -18%;z-index:-1;background:radial-gradient(closest-side,rgba(0,0,0,.72),rgba(0,0,0,.35) 60%,transparent);pointer-events:none}
+h1{font-size:var(--h1);font-weight:500;letter-spacing:-.045em;line-height:1.08;display:flex;flex-direction:column;align-items:center}
+.headline-line{display:block;overflow:hidden;padding:.06em .15em .14em}
+.headline-line>span{display:inline-block}
+h1 em{font-family:"Instrument Serif","Times New Roman",serif;font-style:italic;font-weight:400;font-size:1.08em;letter-spacing:-.03em;color:#9a9a9a}
+.lede{max-width:var(--lede-max);margin-top:18px;color:#a6a6a6;font-size:var(--lede);line-height:1.55;letter-spacing:-.015em}
+.hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
+.hero-actions .btn{height:var(--hero-btn-h);padding:0 18px}
+.stats{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 var(--stats-x) var(--stats-y);padding-bottom:max(var(--stats-y),env(safe-area-inset-bottom));color:var(--stat)}
+.stat{display:inline-flex;align-items:center;gap:14px;font-size:var(--stat-size);letter-spacing:-.015em;white-space:nowrap}
+.stat svg{width:20px;height:20px;flex:none}
+
+/* ---------- sections ---------- */
+section{position:relative;z-index:1;padding:clamp(72px,10vw,140px) var(--sec-x)}
+.eyebrow{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+h2{font-size:clamp(32px,3.6vw,56px);font-weight:500;letter-spacing:-.04em;line-height:1.08;max-width:820px}
+h2 em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;color:#9a9a9a;font-size:1.06em}
+.sec-lede{margin-top:16px;max-width:560px;color:#a6a6a6;font-size:16px;line-height:1.6;letter-spacing:-.01em}
+.rule{height:1px;background:linear-gradient(90deg,transparent,var(--border) 15%,var(--border) 85%,transparent);margin:0 var(--sec-x)}
+
+/* method list: one idea per row */
+.methods{margin-top:56px;border-top:1px solid var(--border-soft)}
+.method{display:grid;grid-template-columns:64px 1.1fr 1.6fr auto;gap:28px;align-items:center;padding:26px 0;border-bottom:1px solid var(--border-soft);transition:background .35s}
+.method:hover{background:linear-gradient(90deg,rgba(255,255,255,.04),transparent 70%)}
+.m-num{font-family:"Instrument Serif",serif;font-style:italic;font-size:30px;color:#6f6f6f}
+.m-name{font-size:clamp(20px,1.7vw,26px);font-weight:500;letter-spacing:-.03em}
+.m-line{color:#a6a6a6;font-size:15px;line-height:1.5}
+.m-link{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:#e8e8e8;white-space:nowrap}
+.m-link svg{width:16px;height:16px;transition:transform .3s}
+.method:hover .m-link svg{transform:translateX(4px)}
+
+/* videos */
+.reel{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.vcard{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--border-soft);background:#0b0b0b;aspect-ratio:16/9;display:block}
+.vcard img{width:100%;height:100%;object-fit:cover;filter:grayscale(.85) contrast(1.05) brightness(.8);transition:filter .5s,transform .8s cubic-bezier(.16,1,.3,1)}
+.vcard:hover img{filter:none;transform:scale(1.03)}
+
+/* toolkit */
+.kit{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(32px,6vw,96px);align-items:start}
+.tools{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:0 28px;margin-top:8px}
+.tools li{padding:15px 0;border-bottom:1px solid var(--border-soft);color:#dcdcdc;font-size:15px;letter-spacing:-.01em;display:flex;gap:12px;align-items:baseline}
+.tools li b{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;color:#6f6f6f;font-size:18px;min-width:22px}
+.price-card{border:1px solid rgba(198,198,198,.35);border-radius:12px;padding:32px;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(0,0,0,.6) 55%,rgba(150,170,200,.06));box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+.price{font-size:clamp(44px,4vw,64px);font-weight:500;letter-spacing:-.05em;margin:6px 0 6px}
+.price small{font-size:15px;color:var(--muted);font-weight:400;letter-spacing:-.01em;margin-left:8px}
+.price-note{color:#a6a6a6;font-size:14.5px;line-height:1.55;margin-bottom:24px}
+.price-actions{display:flex;flex-direction:column;gap:10px}
+.price-actions .btn{height:46px}
+.fine{margin-top:16px;color:#777;font-size:12.5px;line-height:1.5}
+
+/* free checklist band */
+.band{display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;border:1px solid var(--border-soft);border-radius:12px;padding:clamp(28px,4vw,48px)}
+.band h3{font-size:clamp(24px,2.4vw,36px);font-weight:500;letter-spacing:-.035em;line-height:1.15;max-width:640px}
+.band h3 em{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;color:#9a9a9a}
+footer.site{position:relative;z-index:1;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:40px var(--sec-x) max(40px,env(safe-area-inset-bottom));border-top:1px solid var(--border-soft);color:#777;font-size:13px}
+footer.site nav{display:flex;gap:22px;flex-wrap:wrap}
+footer.site a:hover{color:#fff}
+
+/* ---------- entrance motion ---------- */
+.appear{animation-duration:1.05s;animation-fill-mode:both;animation-timing-function:cubic-bezier(.16,1,.3,1);animation-delay:var(--d,.08s)}
+.appear--scale{animation-name:in-scale}.appear--soft{animation-name:in-soft}.appear--mask{animation-name:in-mask}
+.appear--pop{animation-name:in-pop}.appear--btn{animation-name:in-btn}.appear--side{animation-name:in-side}.appear--stat{animation-name:in-stat}
+.is-in{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
+.hero-photo{animation:in-photo 1.6s cubic-bezier(.16,1,.3,1) both}
+.badge-star{animation:in-star .9s .28s both}
+h1 em{animation:in-em 1.2s .72s both}
+@keyframes in-scale{from{opacity:0;transform:scale(.84)}to{opacity:1;transform:none}}
+@keyframes in-soft{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes in-mask{from{opacity:0;transform:translateY(40%)}to{opacity:1;transform:none}}
+@keyframes in-pop{0%{opacity:0;transform:scale(.9)}70%{opacity:1;transform:scale(1.03)}100%{opacity:1;transform:none}}
+@keyframes in-btn{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes in-side{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
+@keyframes in-stat{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes in-star{0%{transform:scale(.2) rotate(-50deg)}65%{transform:scale(1.2) rotate(8deg)}100%{transform:none}}
+@keyframes in-em{from{opacity:.35;filter:blur(4px)}to{opacity:1;filter:none}}
+@keyframes in-photo{from{opacity:0;transform:scale(1.06)}to{opacity:1;transform:none}}
+/* scroll reveal for sections */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+.reveal.shown{opacity:1;transform:none}
+.no-js .reveal{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .appear,.hero-photo,h1 em,.badge-star,.reveal{opacity:1!important;transform:none!important;filter:none!important}
+}
+
+/* ---------- responsive ---------- */
+@media (min-width:1600px){:root{--logo:17px;--nav:15px;--nav-h:44px;--btn:15px;--btn-h:44px;--hero-btn-h:48px;--badge:13.5px;--stat-size:15px;--header-y:28px;--header-x:64px;--stats-x:96px;--stats-y:44px;--copy-max:1040px;--lede-max:600px}}
+@media (max-width:1279px) and (min-width:901px){:root{--nav:13px;--nav-h:36px;--btn:13px;--btn-h:38px;--hero-btn-h:40px;--stat-size:12.5px;--header-x:28px;--stats-x:28px;--hero-gap:64px}#site-nav a{padding:0 14px}}
+@media (min-width:901px) and (max-height:820px){:root{--header-y:14px;--stats-y:24px;--hero-gap:44px}.badge{margin-bottom:12px}.lede{margin-top:12px}.hero-actions{margin-top:16px}}
+@media (max-width:1100px){.method{grid-template-columns:48px 1fr;gap:8px 18px}.m-line{grid-column:2}.m-link{grid-column:2}}
+@media (max-width:900px){
+  :root{--btn:15px;--btn-h:46px;--hero-btn-h:48px;--badge:13px;--stat-size:15px;--header-y:16px;--header-x:18px;--stats-x:20px;--stats-y:28px;--hero-gap:36px}
+  .header{grid-template-columns:1fr auto auto;gap:8px;padding-top:max(16px,env(safe-area-inset-top))}
+  .logo,.header-cta,.burger{z-index:80;position:relative}
+  .header-cta{display:none}
+  .burger{display:grid}
+  .menu-backdrop{display:block;position:fixed;inset:0;z-index:40;background:rgba(8,8,8,.42);opacity:0;visibility:hidden;transition:opacity .28s,visibility .28s}
+  #site-nav{position:fixed;inset:0;z-index:45;flex-direction:column;justify-content:center;gap:12px;padding:96px 22px 32px;opacity:0;visibility:hidden;transition:opacity .28s,visibility .28s}
+  #site-nav a{width:100%;height:56px;font-size:19px;border-radius:10px;justify-content:center}
+  body.menu-open{overflow:hidden}
+  body.menu-open .menu-backdrop{opacity:1;visibility:visible;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+  body.menu-open #site-nav{opacity:1;visibility:visible}
+  body.menu-open .burger span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+  body.menu-open .burger span:nth-child(2){opacity:0}
+  body.menu-open .burger span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+  .hero{padding:20px 20px 40px}
+  .stats{flex-direction:column;gap:14px;white-space:normal}
+  .stat{white-space:normal}
+  .reel{grid-template-columns:1fr}
+  .kit{grid-template-columns:1fr}
+  .hero-photo video{object-position:58% 40%}
+}
+@media (max-width:560px){.hero-actions{flex-direction:column;width:100%}.hero-actions .btn{width:100%}.tools{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="no-js" style="background:#000;color:#fff">
+<div class="grain" aria-hidden="true"></div>
+
+<div class="hero-wrap" id="top">
+  <div class="hero-photo" aria-hidden="true">
+    <video autoplay muted loop playsinline preload="auto" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260423_084718_72a17915-4964-4059-afcd-22d59399b72e.mp4"></video>
+  </div>
+  <div class="page">
+    <div class="menu-backdrop" aria-hidden="true"></div>
+    <header class="header">
+      <a class="logo appear appear--scale" style="--d:.08s" href="#top" aria-label="Procurement with AI, home">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="13" width="4" height="8" rx="1.2"/><rect x="10" y="8" width="4" height="13" rx="1.2"/><rect x="17" y="3" width="4" height="18" rx="1.2"/></svg>
+        Procurement<span class="logo-suffix">&nbsp;with AI</span>
+      </a>
+      <nav id="site-nav" aria-label="Primary">
+        <a class="appear appear--scale" style="--d:.16s" href="#methods">Methods</a>
+        <a class="appear appear--soft" style="--d:.28s" href="#videos">Videos</a>
+        <a class="appear appear--scale" style="--d:.40s" href="#toolkit">Toolkit</a>
+        <a class="appear appear--soft" style="--d:.52s" href="#free">Free checklist</a>
+      </nav>
+      <a class="btn btn-solid header-cta appear appear--scale" style="--d:.34s" href="https://www.youtube.com/@ProcurementwithAI">Watch on YouTube</a>
+      <button class="burger appear appear--scale" style="--d:.34s" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu"><span class="bars"><span></span><span></span><span></span></span></button>
+    </header>
+
+    <main class="hero">
+      <div class="hero-copy">
+        <span class="badge appear appear--pop" style="--d:.22s">
+          <svg class="badge-star" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2.6C12.55 2.6 12.88 3.15 13.08 4.7c.62 4.7 1.52 5.6 6.22 6.22 1.55.2 2.1.53 2.1 1.08s-.55.88-2.1 1.08c-4.7.62-5.6 1.52-6.22 6.22-.2 1.55-.53 2.1-1.08 2.1s-.88-.55-1.08-2.1c-.62-4.7-1.52-5.6-6.22-6.22C3.15 12.88 2.6 12.55 2.6 12s.55-.88 2.1-1.08c4.7-.62 5.6-1.52 6.22-6.22C11.12 3.15 11.45 2.6 12 2.6Z"/></svg>
+          Practical procurement, explained simply
+        </span>
+        <h1>
+          <span class="headline-line"><span class="appear appear--mask" style="--d:.42s">Stop buying on price.</span></span>
+          <span class="headline-line"><span class="appear appear--mask" style="--d:.62s">Start buying on <em>proof.</em></span></span>
+        </h1>
+        <p class="lede appear appear--soft" style="--d:.82s;animation-duration:1.25s">Kraljic, spend 80/20, total cost, should-cost and EOQ, each explained in minutes with the Excel sheet that does the maths for you.</p>
+        <div class="hero-actions">
+          <a class="btn btn-solid appear appear--btn" style="--d:.96s" href="#toolkit">Get the Excel Toolkit</a>
+          <a class="btn btn-ghost appear appear--side" style="--d:1.1s" href="#methods">See the methods</a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="stats" aria-label="Highlights">
+      <span class="stat appear appear--stat" style="--d:1.12s">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.4" y="2.4" width="19.2" height="19.2" rx="6.2" fill="#fff"/><path d="M7.5 15.5l3-3 2.2 2.2 3.8-4.2" fill="none" stroke="#111" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        8 ready Excel tools for buyers
+      </span>
+      <span class="stat appear appear--stat" style="--d:1.28s">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.4" y="5" width="19.2" height="14" rx="4" fill="none" stroke="#e8e8e8" stroke-width="1.6"/><path d="M10.2 9.2v5.6l4.6-2.8z" fill="#e8e8e8"/></svg>
+        A new procurement idea every day
+      </span>
+      <span class="stat appear appear--stat" style="--d:1.44s">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="#e8e8e8" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Free First 90 Days checklist
+      </span>
+    </footer>
+  </div>
+</div>
+
+<section id="methods">
+  <p class="eyebrow reveal">Start here</p>
+  <h2 class="reveal">Five methods that settle most <em>buying arguments.</em></h2>
+  <p class="sec-lede reveal">Each one is a short, step-by-step video with sample data you can copy. Pick the question you are stuck on.</p>
+  <div class="methods">
+    <a class="method reveal" href="https://youtu.be/HQeOkEwXzCk"><span class="m-num">01</span><span class="m-name">Kraljic matrix</span><span class="m-line">Which suppliers to partner with, which to tender, which to simply automate.</span><span class="m-link">Watch <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+    <a class="method reveal" href="https://youtu.be/vuNwqxzUWog"><span class="m-num">02</span><span class="m-name">Spend analysis 80/20</span><span class="m-line">Find the few suppliers that hold most of your spend, and the long tail to simplify.</span><span class="m-link">Watch <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+    <a class="method reveal" href="https://youtu.be/lA_kASTOFRI"><span class="m-num">03</span><span class="m-name">Total cost of ownership</span><span class="m-line">Why the cheapest quote often costs the most over five years.</span><span class="m-link">Watch <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+    <a class="method reveal" href="https://www.youtube.com/@ProcurementwithAI"><span class="m-num">04</span><span class="m-name">Should-cost analysis</span><span class="m-line">Build what a part should cost, then question the biggest gap in the quote.</span><span class="m-link">On YouTube <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+    <a class="method reveal" href="https://www.youtube.com/@ProcurementwithAI"><span class="m-num">05</span><span class="m-name">EOQ and reorder point</span><span class="m-line">How much to order, how often, and when to reorder, in three cells.</span><span class="m-link">On YouTube <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+  </div>
+</section>
+
+<div class="rule" aria-hidden="true"></div>
+
+<section id="videos">
+  <p class="eyebrow reveal">Watch</p>
+  <h2 class="reveal">Learn it in Excel, <em>step by step.</em></h2>
+  <div class="reel">
+    <a class="vcard reveal" href="https://youtu.be/HQeOkEwXzCk"><img src="https://i.ytimg.com/vi/HQeOkEwXzCk/maxresdefault.jpg" alt="Kraljic matrix in Excel video thumbnail" loading="lazy"></a>
+    <a class="vcard reveal" href="https://youtu.be/vuNwqxzUWog"><img src="https://i.ytimg.com/vi/vuNwqxzUWog/maxresdefault.jpg" alt="Spend analysis in Excel video thumbnail" loading="lazy"></a>
+    <a class="vcard reveal" href="https://youtu.be/lA_kASTOFRI"><img src="https://i.ytimg.com/vi/lA_kASTOFRI/maxresdefault.jpg" alt="Total cost of ownership in Excel video thumbnail" loading="lazy"></a>
+  </div>
+</section>
+
+<div class="rule" aria-hidden="true"></div>
+
+<section id="toolkit">
+  <div class="kit">
+    <div>
+      <p class="eyebrow reveal">The Procurement Toolkit</p>
+      <h2 class="reveal">The sheets from the videos, <em>ready to use.</em></h2>
+      <p class="sec-lede reveal">Yellow cells are your inputs, green cells calculate. Every tool comes with sample data, and works in Excel 2010 or later.</p>
+      <ul class="tools reveal">
+        <li><b>1</b>Kraljic matrix</li>
+        <li><b>2</b>TCO calculator</li>
+        <li><b>3</b>Supplier scorecard</li>
+        <li><b>4</b>Bid evaluation</li>
+        <li><b>5</b>RFI, RFQ or RFP guide</li>
+        <li><b>6</b>Incoterms 2020 sheet</li>
+        <li><b>7</b>Early-payment discount</li>
+        <li><b>8</b>Spend 80/20 analysis</li>
+      </ul>
+    </div>
+    <div class="price-card reveal">
+      <p class="eyebrow" style="margin:0">8 Excel tools + Word RFP template + PDF guide</p>
+      <p class="price">&#8377;999<small>one-time</small></p>
+      <p class="price-note">Pay by UPI in India and the download opens straight away; the link is emailed too.</p>
+      <div class="price-actions">
+        <a class="btn btn-solid" href="https://rzp.io/rzp/procurement-toolkit">Buy with UPI (India)</a>
+        <a class="btn btn-ghost" href="https://venomous551.gumroad.com/l/procurement-toolkit">Card or international</a>
+      </div>
+      <p class="fine">Sample data only. General information; follow your organisation's procurement policy.</p>
+    </div>
+  </div>
+</section>
+
+<section id="free" style="padding-top:0">
+  <div class="band reveal">
+    <h3>New in a procurement role? Get the <em>First 90 Days</em> checklist, free.</h3>
+    <a class="btn btn-solid" style="height:46px" href="https://venomous551.gumroad.com/l/first-90-days-procurement">Get the free checklist</a>
+  </div>
+</section>
+
+<footer class="site">
+  <span>&copy; 2026 Procurement with AI. Personal views, general information only.</span>
+  <nav aria-label="Footer"><a href="https://www.youtube.com/@ProcurementwithAI">YouTube</a><a href="#methods">Methods</a><a href="#toolkit">Toolkit</a></nav>
+</footer>
+
+<script>
+(function(){
+  document.body.classList.remove('no-js');
+  var els=document.querySelectorAll('.appear');
+  els.forEach(function(el){el.addEventListener('animationend',function(){el.classList.add('is-in')},{once:true})});
+  requestAnimationFrame(function(){requestAnimationFrame(function(){
+    if(!document.getAnimations||!document.getAnimations().some(function(a){return a.playState==='running'||a.playState==='finished'})){
+      els.forEach(function(el){el.classList.add('is-in')});
+    }
+  })});
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target)}})},{threshold:.12}):null;
+  document.querySelectorAll('.reveal').forEach(function(el){io?io.observe(el):el.classList.add('shown')});
+  var b=document.querySelector('.burger');
+  function setMenu(open){document.body.classList.toggle('menu-open',open);b.setAttribute('aria-expanded',open);b.setAttribute('aria-label',open?'Close menu':'Open menu')}
+  b.addEventListener('click',function(){setMenu(!document.body.classList.contains('menu-open'))});
+  document.querySelectorAll('#site-nav a').forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
+  matchMedia('(min-width:901px)').addEventListener('change',function(m){if(m.matches)setMenu(false)});
+})();
+</script>
+</body>
+</html>
